@@ -1,0 +1,72 @@
+{
+ "landingPage": "/",
+ "preferredVersions": {
+  "php": "8.3",
+  "wp": "latest"
+ },
+ "features": {
+  "networking": true
+ },
+ "steps": [
+  {
+   "step": "setSiteLanguage",
+   "language": "id_ID"
+  },
+  {
+   "step": "mkdir",
+   "path": "/wordpress/wp-content/mu-plugins"
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/wp-content/mu-plugins/cll-style.php",
+   "data": {
+    "resource": "url",
+    "url": "https://raw.githubusercontent.com/xcyclopz/cll-preview/main/cll-style.php"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/wp-content/mu-plugins/cll-links.php",
+   "data": {
+    "resource": "url",
+    "url": "https://raw.githubusercontent.com/xcyclopz/cll-preview/main/cll-links.php"
+   }
+  },
+  {
+   "step": "writeFile",
+   "path": "/wordpress/cll-build.php",
+   "data": {
+    "resource": "url",
+    "url": "https://raw.githubusercontent.com/xcyclopz/cll-preview/main/cll-build.php"
+   }
+  },
+  {
+   "step": "unzip",
+   "zipFile": {
+    "resource": "url",
+    "url": "https://raw.githubusercontent.com/xcyclopz/cll-preview/main/cll-photos-1.zip"
+   },
+   "extractToPath": "/wordpress/wp-content/uploads"
+  },
+  {
+   "step": "unzip",
+   "zipFile": {
+    "resource": "url",
+    "url": "https://raw.githubusercontent.com/xcyclopz/cll-preview/main/cll-photos-2.zip"
+   },
+   "extractToPath": "/wordpress/wp-content/uploads"
+  },
+  {
+   "step": "unzip",
+   "zipFile": {
+    "resource": "url",
+    "url": "https://raw.githubusercontent.com/xcyclopz/cll-preview/main/cll-photos-3.zip"
+   },
+   "extractToPath": "/wordpress/wp-content/uploads"
+  },
+  {
+   "step": "runPHP",
+   "code": "<?php require '/wordpress/cll-build.php';"
+  }
+ ]
+}
